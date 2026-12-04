@@ -24,18 +24,18 @@ class WartaController extends Controller
     public function showWj()
     {
         return $this->renderPdfViewer(
-            filePath        : 'wj/file_wj.pdf',
-            pageTitle       : 'Warta Jemaat',
-            errorMessage    : 'File Warta Jemaat belum tersedia.'
+            'wj/file_wj.pdf',
+            'Warta Jemaat',
+            'File Warta Jemaat belum tersedia.'
         );
     }
 
     public function showTaib()
     {
         return $this->renderPdfViewer(
-            filePath        : 'taib/file_taib.pdf',
-            pageTitle       : 'Tata Ibadah',
-            errorMessage    : 'File Tata Ibadah belum tersedia.'
+            'taib/file_taib.pdf',
+            'Tata Ibadah',
+            'File Tata Ibadah belum tersedia.'
         );
     }
 
