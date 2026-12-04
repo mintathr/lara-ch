@@ -10,7 +10,7 @@ use App\Http\Controllers\ppmj\PpmjDocumentationController;
 use App\Http\Controllers\Presence\AbsenceController;
 use App\Http\Controllers\pt\{PtHomeController, PtJematController};
 use App\Http\Controllers\SearchNameController;
-use App\Http\Controllers\skklweb\wartaController;
+use App\Http\Controllers\skklweb\WartaController;
 use App\Http\Controllers\skklweb\WebSkklController;
 use App\Http\Controllers\sysadmin\DocumentController;
 use App\Http\Controllers\sysadmin\JematController;
@@ -37,8 +37,8 @@ Route::get('pelkat-pt', [WebSkklController::class, 'pelkatPt'])->name('webskkl.p
 Route::get('ppmj', [PpmjDocumentationController::class, 'index'])->name('ppmj');
 Route::get('ppmj/edit/{id}', [PpmjDocumentationController::class, 'edit'])->name('ppmj.edit');
 
-Route::get('view-wj', [wartaController::class, 'showWj'])->name('warta.jemaat');
-Route::get('view-taib', [wartaController::class, 'showTaib'])->name('taib');
+Route::get('view-wj', [WartaController::class, 'showWj'])->name('warta.jemaat');
+Route::get('view-taib', [WartaController::class, 'showTaib'])->name('taib');
 
 Route::get('/login', function () {
     return view('auth.login');

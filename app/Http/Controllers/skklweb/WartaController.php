@@ -5,7 +5,7 @@ namespace App\Http\Controllers\skklweb;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
 
-class wartaController extends Controller
+class WartaController extends Controller
 {
     /* public function show()
     {
