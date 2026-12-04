@@ -52,6 +52,36 @@
         object-fit: cover;
     }
 
+    .blog-card {
+        height: 100%;
+    }
+
+    .blog-card .card-body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog-card .card-text {
+        flex: 1;
+    }
+
+    .blog-read-more {
+        display: inline-block;
+        opacity: 1;
+        visibility: visible;
+        margin-top: auto;
+        width: auto;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .blog-read-more:hover,
+    .blog-read-more:focus,
+    .blog-read-more:active {
+        transform: translateY(-1px);
+        box-shadow: 0 0.25rem 0.75rem rgba(6, 187, 204, 0.18);
+        opacity: 1;
+    }
+
     /* Responsif: tumpuk kolom pada layar kecil */
     @media (max-width: 991.98px) {
         .popup-jemaat-body {
@@ -621,6 +651,53 @@
     </div>
 </div>
 <!-- phm End -->
+
+<!-- Blog / News Start -->
+<div class="container-xxl section-padding" id="section_blog">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">Blog & Berita</h6>
+            <h1 class="mb-5">Kabar, Renungan, dan Kegiatan Jemaat</h1>
+        </div>
+
+        @if(!empty($posts))
+            <div class="row g-4">
+                @foreach($posts as $post)
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.{{ $loop->index + 1 }}s">
+                        <div class="card blog-card border-0 shadow-sm overflow-hidden">
+                            <img src="{{ $post['featured_image'] ?? url('assets_skklweb/img/gpib-sangkakala-setelah-renovasi.jpg') }}" class="card-img-top" alt="{{ $post['title'] }}" style="height: 220px; object-fit: cover;">
+                            <div class="card-body p-4">
+                                <span class="badge {{ $post['category_class'] ?? 'bg-primary-subtle text-primary' }} mb-3">{{ $post['category_label'] ?? 'Artikel' }}</span>
+                                <h5 class="card-title mb-3">{{ $post['title'] }}</h5>
+                                <p class="card-text text-muted mb-3">{{ $post['excerpt'] ?: 'Baca informasi lengkap di artikel resmi kami.' }}</p>
+                                <!-- <a href="{{ $post['read_more_link'] ?? $post['link'] ?? env('WORDPRESS_SITE_URL', 'http://localhost:8888/wp-skkl') }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-primary blog-read-more">Baca Selengkapnya</a> -->
+                                <a href="{{ $post['read_more_link'] ?? $post['link'] ?? config('services.wordpress.site_url') }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-primary blog-read-more">Baca Selengkapnya</a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="alert alert-light border text-center">Belum ada artikel terbaru dari WordPress saat ini.</div>
+                </div>
+            </div>
+        @endif
+
+        <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.6s">
+            <!-- <a href="{{ env('WORDPRESS_SITE_URL', 'http://localhost:8888/wp-skkl') }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg px-5 py-3">Lihat Semua Artikel</a> -->
+            <a href="{{ config('services.wordpress.site_url') }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg px-5 py-3">Lihat Semua Artikel</a>
+        </div>
+    </div>
+</div>
+<!-- Blog / News End -->
 
 <!-- pelkat Start -->
 <div class="container-xxl section-padding" id="section_6">

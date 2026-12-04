@@ -1,20 +1,21 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\DependantController;
-use App\Http\Controllers\pka\pkaDocController;
-use App\Http\Controllers\SearchNameController;
-use App\Http\Controllers\jemat\UploadController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\jemat\ProfileController;
+use App\Http\Controllers\jemat\UploadController;
 use App\Http\Controllers\PelkatAbsenceController;
-use App\Http\Controllers\sysadmin\JematController;
-use App\Http\Controllers\skklweb\WebSkklController;
-use App\Http\Controllers\Presence\AbsenceController;
-use App\Http\Controllers\sysadmin\DocumentController;
-use App\Http\Controllers\sysadmin\WebConfigController;
+use App\Http\Controllers\pka\pkaDocController;
 use App\Http\Controllers\ppmj\PpmjDocumentationController;
+use App\Http\Controllers\Presence\AbsenceController;
 use App\Http\Controllers\pt\{PtHomeController, PtJematController};
+use App\Http\Controllers\SearchNameController;
+use App\Http\Controllers\skklweb\wartaController;
+use App\Http\Controllers\skklweb\WebSkklController;
+use App\Http\Controllers\sysadmin\DocumentController;
+use App\Http\Controllers\sysadmin\JematController;
+use App\Http\Controllers\sysadmin\WebConfigController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,6 +36,9 @@ Route::get('pelkat-pt', [WebSkklController::class, 'pelkatPt'])->name('webskkl.p
 
 Route::get('ppmj', [PpmjDocumentationController::class, 'index'])->name('ppmj');
 Route::get('ppmj/edit/{id}', [PpmjDocumentationController::class, 'edit'])->name('ppmj.edit');
+
+Route::get('view-wj', [wartaController::class, 'showWj'])->name('warta.jemaat');
+Route::get('view-taib', [wartaController::class, 'showTaib'])->name('taib');
 
 Route::get('/login', function () {
     return view('auth.login');

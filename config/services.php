@@ -30,4 +30,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'wordpress' => [
+        'site_url'  => env('WORDPRESS_SITE_URL', 'http://localhost:8888/wp-skkl'),
+    ],
+
 ];
