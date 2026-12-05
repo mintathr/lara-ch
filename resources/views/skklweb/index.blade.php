@@ -341,12 +341,12 @@
                     {{ $linkUtube->sub_header }}
                 </p>
                 <p class="mb-4">
-                    <a class="btn btn-primary mx-1"
-                        href="{{ asset('storage/wj/file_wj.pdf') }}" target="_blank"><i
-                            class="fa fa-file-pdf"></i> warta jemaat</a>
-                    <a class="btn btn-primary mx-1"
-                        href="{{ asset('storage/taib/file_taib.pdf') }}" target="_blank4"><i
-                            class="fa fa-file-pdf"></i> tata ibadah</a>
+                    <!-- <a class="btn btn-primary mx-1" href="{{ asset('storage/wj/file_wj.pdf') }}" target="_blank"> -->
+                    <a class="btn btn-primary mx-1" href="{{ route('warta.jemaat') }}" target="_blank">                        
+                        <i class="fa fa-file-pdf"></i> warta jemaat</a>
+                    <!-- <a class="btn btn-primary mx-1" href="{{ asset('storage/taib/file_taib.pdf') }}" target="_blank4"> -->
+                    <a class="btn btn-primary mx-1" href="{{ route('taib') }}" target="_blank4">
+                        <i class="fa fa-file-pdf"></i> tata ibadah</a>
                 </p>
                 <!-- <div class="row gy-2 gx-4 mb-4">
                         <div class="col-sm-6">

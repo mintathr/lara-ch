@@ -37,8 +37,8 @@ Route::get('pelkat-pt', [WebSkklController::class, 'pelkatPt'])->name('webskkl.p
 Route::get('ppmj', [PpmjDocumentationController::class, 'index'])->name('ppmj');
 Route::get('ppmj/edit/{id}', [PpmjDocumentationController::class, 'edit'])->name('ppmj.edit');
 
-Route::get('view-wj', [WartaController::class, 'showWj'])->name('warta.jemaat');
-Route::get('view-taib', [WartaController::class, 'showTaib'])->name('taib');
+Route::get('warta-jemaat', [WartaController::class, 'showWj'])->name('warta.jemaat');
+Route::get('tata-ibadah', [WartaController::class, 'showTaib'])->name('taib');
 
 Route::get('/login', function () {
     return view('auth.login');
