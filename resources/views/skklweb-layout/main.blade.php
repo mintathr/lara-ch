@@ -114,12 +114,12 @@
                         aria-expanded="false">Pelkat</a>
                     <ul class="dropdown-menu fade-down m-0 dropdown-menu-light"
                         aria-labelledby="navbarLightDropdownMenuLink">
-                        <li><a class="dropdown-item" href="#">PA</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.pelkat.pa') }}">PA</a></li>
                         <li><a class="dropdown-item" href="{{ route('webskkl.pelkat.pt') }}">PT</a></li>
-                        <li><a class="dropdown-item" href="#">GP</a></li>
-                        <li><a class="dropdown-item" href="#">PKP</a></li>
-                        <li><a class="dropdown-item" href="#">PKB</a></li>
-                        <li><a class="dropdown-item" href="#">Lansia</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.pelkat.gp') }}">GP</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.pelkat.pkp') }}">PKP</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.pelkat.pkb') }}">PKB</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.pelkat.pklu') }}">PKLU</a></li>
                     </ul>
                 </li>
 
@@ -130,11 +130,12 @@
                         aria-expanded="false">Komisi</a>
                     <ul class="dropdown-menu fade-down m-0 dropdown-menu-light"
                         aria-labelledby="navbarLightDropdownMenuLink">
-                        <li><a class="dropdown-item" href="#">Theologi</a></li>
-                        <li><a class="dropdown-item" href="#">Germasa</a></li>
-                        <li><a class="dropdown-item" href="#">PPSDI</a></li>
-                        <li><a class="dropdown-item" href="#">PEG</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.komisi.tpg') }}">T P G</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.komisi.germasa') }}">GERMASA</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.komisi.ppsdi') }}">PPSDI</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.komisi.pelkes') }}">PELKES</a></li>
                         <li><a class="dropdown-item" href="{{ route('webskkl.komisi.il') }}">IL</a></li>
+                        <li><a class="dropdown-item" href="{{ route('webskkl.komisi.peg') }}">PEG</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">

@@ -31,8 +31,20 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [WebSkklController::class, 'index'])->name('webskkl');
 Route::get('diaken', [WebSkklController::class, 'diaken'])->name('webskkl.diaken');
 Route::get('penatua', [WebSkklController::class, 'penatua'])->name('webskkl.penatua');
-Route::get('komisi-il', [WebSkklController::class, 'komisiIl'])->name('webskkl.komisi.il');
-Route::get('pelkat-pt', [WebSkklController::class, 'pelkatPt'])->name('webskkl.pelkat.pt');
+Route::get('pelkat-pa', [WebSkklController::class, 'pelkat'])->defaults('slug', 'pa')->name('webskkl.pelkat.pa');
+Route::get('pelkat-pt', [WebSkklController::class, 'pelkat'])->defaults('slug', 'pt')->name('webskkl.pelkat.pt');
+Route::get('pelkat-gp', [WebSkklController::class, 'pelkat'])->defaults('slug', 'gp')->name('webskkl.pelkat.gp');
+Route::get('pelkat-pkp', [WebSkklController::class, 'pelkat'])->defaults('slug', 'pkp')->name('webskkl.pelkat.pkp');
+Route::get('pelkat-pkb', [WebSkklController::class, 'pelkat'])->defaults('slug', 'pkb')->name('webskkl.pelkat.pkb');
+Route::get('pelkat-pklu', [WebSkklController::class, 'pelkat'])->defaults('slug', 'pklu')->name('webskkl.pelkat.pklu');
+
+Route::get('komisi-tpg', [WebSkklController::class, 'komisi'])->defaults('slug', 'tpg')->name('webskkl.komisi.tpg');
+Route::get('komisi-germasa', [WebSkklController::class, 'komisi'])->defaults('slug', 'germasa')->name('webskkl.komisi.germasa');
+Route::get('komisi-ppsdi', [WebSkklController::class, 'komisi'])->defaults('slug', 'ppsdi')->name('webskkl.komisi.ppsdi');
+Route::get('komisi-pelkes', [WebSkklController::class, 'komisi'])->defaults('slug', 'pelkes')->name('webskkl.komisi.pelkes');
+Route::get('komisi-il', [WebSkklController::class, 'komisi'])->defaults('slug', 'il')->name('webskkl.komisi.il');
+Route::get('komisi-peg', [WebSkklController::class, 'komisi'])->defaults('slug', 'peg')->name('webskkl.komisi.peg');
+
 
 Route::get('ppmj', [PpmjDocumentationController::class, 'index'])->name('ppmj');
 Route::get('ppmj/edit/{id}', [PpmjDocumentationController::class, 'edit'])->name('ppmj.edit');

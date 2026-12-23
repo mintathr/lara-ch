@@ -1,0 +1,22 @@
+# Project Rules: project_satu (Laravel + MySQL)
+
+## Tech Stack & Environment
+- Framework: Laravel 8.83.29, PHP 8.3.14 (local environment: macOS + MAMP).
+- Database: MySQL.
+- Frontend: Blade / HTML / Tailwind CSS / Bootstrap 5 (sesuaikan dengan yang ada di repo).
+- Arsitektur disiapkan agar siap ekspansi ke aplikasi mobile (Flutter) melalui REST API.
+
+## Architecture & Coding Standards
+- Terapkan pemisahan tanggung jawab (*separation of concerns*) yang rapi:
+  - **Controller:** Tipis (*thin controller*), hanya menerima request, memanggil Service/Action, dan mengembalikan response/view.
+  - **Form Requests:** Gunakan untuk seluruh validasi input.
+  - **Service / Action Pattern:** Tempatkan seluruh logika bisnis di sini agar mudah dipakai ulang oleh web maupun API.
+  <!-- - **API Resources:** Gunakan untuk memformat seluruh output JSON pada endpoint API. -->
+<!-- - Untuk endpoint mobile/API, gunakan prefix `/api/v1` dan siapkan struktur yang kompatibel dengan Laravel Sanctum. -->
+- Gunakan Eloquent dengan *eager loading* (`with()`) untuk mencegah masalah N+1 query.
+
+## Workflow & Token Efficiency
+- Selalu gunakan Bahasa Indonesia saat menjelaskan alur, rencana, atau solusi.
+- Sebelum mengubah banyak file, jelaskan rencana perubahan secara singkat terlebih dahulu.
+- Jangan membaca atau memodifikasi file di luar konteks yang diminta.
+- Jangan mengubah file konfigurasi sensitif (`.env`) atau menjalankan perintah migrasi destruktif (`migrate:fresh`) tanpa izin eksplisit.

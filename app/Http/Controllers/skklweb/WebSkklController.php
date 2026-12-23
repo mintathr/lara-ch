@@ -124,12 +124,36 @@ class WebSkklController extends Controller
         ]);
     }
 
-    public function pelkatPt()
+    public function pelkat(string $slug)
+    {
+        $allowed = ['pa', 'pt', 'gp', 'pkp', 'pkb', 'pklu'];
+        abort_unless(in_array($slug, $allowed), 404);
+
+        // $presbiters = Presbiters::activeil()->get();
+
+        return view("skklweb.pelkat_{$slug}", [
+            // 'presbiters' => $presbiters,
+        ]);
+    }
+
+    public function komisi(string $slug)
+    {
+        $allowed = ['tpg', 'germasa', 'ppsdi', 'pelkes', 'il', 'peg'];
+        abort_unless(in_array($slug, $allowed), 404);
+
+        // $presbiters = Presbiters::activeil()->get();
+
+        return view("skklweb.komisi_{$slug}", [
+            // 'presbiters' => $presbiters,
+        ]);
+    }
+
+    /* public function pelkatPt()
     {
         #$presbiters     = Presbiters::activeil()->get();
 
         return view('skklweb.pelkat_pt', [
             #'presbiters'    => $presbiters,
         ]);
-    }
+    } */
 }

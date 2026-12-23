@@ -1,99 +1,245 @@
 @extends('skklweb-layout.main')
-@section('title', 'Inforkom & Litbang')
+@section('title', 'Komisi IL - Inforkom & Litbang')
 
 @section('content')
 
-<div class="container-fluid bg-primary py-5 mb-5 page-header">
-        <div class="container py-5">
-            <div class="row justify-content-center">
-                <div class="col-lg-10 text-center">
-                    <h1 class="display-3 text-white animated slideInDown">Komisi Inforkom & Litbang</h1>
-                </div>
-            </div>
-        </div>
-    </div>
+@php
+    // Daftar pengurus Komisi IL (kartu tampil dengan badge jabatan)
+    $pengurus = [
+        [
+            'name'    => 'Dkn. Vega Moto',
+            'jabatan' => 'Ketua',
+            'image'   => 'assets_skklweb/img/presbiter/dkn_vega.jpg',
+            'wa'      => '6282231675774',
+            'delay'   => '0.1s',
+        ],
+        [
+            'name'    => 'Robert Tampubolon',
+            'jabatan' => 'Anggota',
+            'image'   => 'assets_skklweb/img/avatar.jpg',
+            'wa'      => '6281288897457',
+            'delay'   => '0.2s',
+        ],
+        [
+            'name'    => 'Jerry Moto',
+            'jabatan' => 'Anggota',
+            'image'   => 'assets_skklweb/img/avatar.jpg',
+            'wa'      => '6283813552087',
+            'delay'   => '0.3s',
+        ],
+        [
+            'name'    => 'Angga Silitonga',
+            'jabatan' => 'Anggota',
+            'image'   => 'assets_skklweb/img/avatar.jpg',
+            'wa'      => '6285156194815',
+            'delay'   => '0.4s',
+        ],
+    ];
+@endphp
 
-    <div class="container-xxl py-5">
+@include('skklweb.partials.unit_style')
+
+<div class="skkl-unit-page">
+
+    <!-- Page Header Start -->
+    <header class="skkl-unit-hero">
         <div class="container">
-            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
-                <h6 class="section-title bg-white text-center text-primary px-3">Komisi IL</h6>
-                <h1 class="mb-5">Inforkom & Litbang Periode 2023 - 2028</h1>
-            </div>
-            <div class="row g-4">
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="team-item bg-light">
-                        <div class="overflow-hidden">
-                            <img class="img-fluid" src="{{ url('assets_skklweb/img/avatar.jpg') }}" alt="">
-                        </div>
-                        <div class="position-relative d-flex justify-content-center" style="margin-top: -23px;">
-                            <div class="bg-light d-flex justify-content-center pt-2 px-1">
-                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-instagram"></i></a>
-                                <a class="btn btn-sm-square btn-primary mx-1" href="https://wa.me/6282231675774" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                            </div>
-                        </div>
-                        <div class="text-center p-4">
-                            <h5 class="mb-0">Dkn. Vega Moto</h5>
-                            <small>Ketua</small>
-                        </div>
+            <nav class="skkl-unit-crumb" aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{{ route('webskkl') }}"><i class="fa fa-home me-2"></i>Home</a>
+                    </li>
+                    <li class="breadcrumb-item">Komisi</li>
+                    <li class="breadcrumb-item active" aria-current="page">Komisi IL</li>
+                </ol>
+            </nav>
+
+            <div class="row align-items-center g-3 g-lg-4">
+                <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.1s">
+                    <span class="skkl-unit-eyebrow"><i class="fa fa-bullhorn"></i>Komisi</span>
+                    <h1 class="skkl-unit-title">Komisi IL - Inforkom & Litbang</h1>
+                    <span class="skkl-unit-rule"></span>
+                    <p class="skkl-unit-lead">Komisi IL (Inforkom & Litbang) mengelola informasi, komunikasi, serta penelitian dan pengembangan pelayanan GPIB Sangkakala.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#direktori-komisi-il" class="btn btn-primary px-4 py-2">
+                            <i class="fa fa-users me-2"></i>Lihat Daftar Pengurus
+                        </a>
+                        <a href="#kontak-komisi-il" class="btn btn-outline-primary px-4 py-2">
+                            <i class="fa fa-envelope me-2"></i>Hubungi Sekretariat
+                        </a>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="team-item bg-light">
-                        <div class="overflow-hidden">
-                            <img class="img-fluid" src="{{ url('assets_skklweb/img/avatar.jpg') }}" alt="">
-                        </div>
-                        <div class="position-relative d-flex justify-content-center" style="margin-top: -23px;">
-                            <div class="bg-light d-flex justify-content-center pt-2 px-1">
-                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-instagram"></i></a>
-                                <a class="btn btn-sm-square btn-primary mx-1" href="https://wa.me/6281288897457" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                            </div>
-                        </div>
-                        <div class="text-center p-4">
-                            <h5 class="mb-0">Robert Tampubolon</h5>
-                            <small>Anggota</small>
-                        </div>
+
+                <div class="col-lg-4 offset-lg-1 wow fadeInUp" data-wow-delay="0.25s">
+                    <div class="skkl-unit-panel">
+                        <span class="skkl-unit-panel-label">Komisi GPIB Sangkakala</span>
+                        <ul class="skkl-unit-facts">
+                            <li>
+                                <i class="fa fa-users"></i>
+                                <span><strong>{{ count($pengurus ?? []) }}</strong> Pengurus</span>
+                            </li>
+                            <li>
+                                <i class="fa fa-id-badge"></i>
+                                <span>Periode <strong>2025 - 2028</strong></span>
+                            </li>
+                            <li>
+                                <i class="fab fa-whatsapp"></i>
+                                <span>Terhubung langsung via WhatsApp</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="team-item bg-light">
-                        <div class="overflow-hidden">
-                            <img class="img-fluid" src="{{ url('assets_skklweb/img/avatar.jpg') }}" alt="">
-                        </div>
-                        <div class="position-relative d-flex justify-content-center" style="margin-top: -23px;">
-                            <div class="bg-light d-flex justify-content-center pt-2 px-1">
-                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-instagram"></i></a>
-                                <a class="btn btn-sm-square btn-primary mx-1" href="https://wa.me/6283813552087" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                            </div>
-                        </div>
-                        <div class="text-center p-4">
-                            <h5 class="mb-0">Jerry</h5>
-                            <small>Anggota</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-                    <div class="team-item bg-light">
-                        <div class="overflow-hidden">
-                            <img class="img-fluid" src="{{ url('assets_skklweb/img/avatar.jpg') }}" alt="">
-                        </div>
-                        <div class="position-relative d-flex justify-content-center" style="margin-top: -23px;">
-                            <div class="bg-light d-flex justify-content-center pt-2 px-1">
-                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-instagram"></i></a>
-                                <a class="btn btn-sm-square btn-primary mx-1" href="https://wa.me/6285156194815" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                            </div>
-                        </div>
-                        <div class="text-center p-4">
-                            <h5 class="mb-0">Angga</h5>
-                            <small>Anggota</small>
-                        </div>
-                    </div>
-                </div>
-                
             </div>
         </div>
-    </div>
+    </header>
+    <!-- Page Header End -->
+
+    <!-- Direktori Komisi IL Start -->
+    <section class="skkl-unit-directory" id="direktori-komisi-il">
+        <div class="container">
+            <div class="skkl-unit-head wow fadeInUp" data-wow-delay="0.1s">
+                <span class="skkl-unit-kicker">Komisi IL</span>
+                <h2 class="skkl-unit-heading">Pengurus Komisi IL</h2>
+                <p class="skkl-unit-desc">
+                    Kenali para pengurus Komisi IL GPIB Sangkakala. Gunakan pencarian untuk
+                    menemukan nama dengan cepat, lalu hubungi melalui WhatsApp.
+                </p>
+            </div>
+
+            <div class="skkl-unit-toolbar">
+                <div class="skkl-unit-search">
+                    <i class="fa fa-search"></i>
+                    <input type="search" id="komisiIlSearch" placeholder="Cari nama pengurus Komisi IL..."
+                        autocomplete="off" aria-label="Cari nama pengurus Komisi IL">
+                    <button type="button" class="skkl-unit-clear" id="komisiIlSearchReset"
+                        aria-label="Hapus pencarian" hidden>
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <p class="skkl-unit-count" id="komisiIlCount" aria-live="polite">
+                    Menampilkan <strong>{{ count($pengurus ?? []) }}</strong> dari
+                    <strong>{{ count($pengurus ?? []) }}</strong> pengurus
+                </p>
+            </div>
+
+            <div class="row g-3 g-md-4" id="komisiIlGrid">
+                @foreach ($pengurus as $item)
+                    <div class="col-6 col-md-4 col-lg-3 skkl-unit-col wow fadeInUp"
+                        data-wow-delay="{{ $item['delay'] }}" data-name="{{ $item['name'] }}">
+                        <article class="skkl-unit-card">
+                            <div class="skkl-unit-photo">
+                                <span class="skkl-unit-index">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                <img class="skkl-unit-photo-img" src="{{ url($item['image']) }}"
+                                    alt="{{ $item['name'] }}" loading="lazy" decoding="async">
+                            </div>
+                            <div class="skkl-unit-body">
+                                <h3 class="skkl-unit-name">{{ $item['name'] }}</h3>
+                                @if (!empty($item['jabatan']))
+                                    <span class="skkl-unit-role"><i class="fa fa-id-badge"></i>{{ $item['jabatan'] }}</span>
+                                @endif
+                                <div class="skkl-unit-social">
+                                    <a class="skkl-unit-sbtn" href="" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                    <a class="skkl-unit-sbtn" href="" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                    @if (!empty($item['wa']))
+                                        <a class="skkl-unit-sbtn is-wa" href="https://wa.me/{{ $item['wa'] }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                                    @else
+                                        <a class="skkl-unit-sbtn is-wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                                    @endif
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="skkl-unit-empty d-none" id="komisiIlEmpty">
+                <i class="fa fa-user-slash"></i>
+                <p>Nama pengurus Komisi IL yang Anda cari belum ditemukan. Coba gunakan kata kunci lain.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Direktori Komisi IL End -->
+
+    <!-- CTA Start -->
+    <section class="skkl-unit-cta-wrap" id="kontak-komisi-il">
+        <div class="container">
+            <div class="skkl-unit-cta wow fadeInUp" data-wow-delay="0.1s">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <h2>Ingin menghubungi pelayanan Komisi IL?</h2>
+                        <p>
+                            Sampaikan kebutuhan pelayanan, permohonan doa, atau kunjungan jemaat melalui
+                            sekretariat GPIB Sangkakala.
+                        </p>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                            <a class="btn btn-primary px-4 py-3" href="tel:0215491545">
+                                <i class="fa fa-phone-alt me-2"></i>021 5491545
+                            </a>
+                            <a class="btn btn-outline-light px-4 py-3" href="mailto:sekretariat@gpibskkl.com">
+                                <i class="fa fa-envelope me-2"></i>Email Sekretariat
+                            </a>
+                        </div>
+                        <div class="skkl-unit-cta-links">
+                            <a href="{{ route('webskkl') }}"><i class="fa fa-arrow-left me-2"></i>Beranda</a>
+                            <a href="{{ route('webskkl.penatua') }}">Halaman Penatua<i class="fa fa-chevron-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA End -->
+
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById('komisiIlSearch');
+        if (!input) {
+            return;
+        }
+
+        var cols = document.querySelectorAll('#komisiIlGrid .skkl-unit-col');
+        var count = document.getElementById('komisiIlCount');
+        var empty = document.getElementById('komisiIlEmpty');
+        var reset = document.getElementById('komisiIlSearchReset');
+        var total = cols.length;
+
+        function applyFilter() {
+            var query = input.value.trim().toLowerCase();
+            var shown = 0;
+
+            Array.prototype.forEach.call(cols, function (col) {
+                var name = (col.getAttribute('data-name') || '').toLowerCase();
+                var match = query === '' || name.indexOf(query) !== -1;
+                col.classList.toggle('d-none', !match);
+                if (match) {
+                    shown++;
+                }
+            });
+
+            if (count) {
+                count.innerHTML = 'Menampilkan <strong>' + shown + '</strong> dari <strong>' + total + '</strong> pengurus';
+            }
+            if (empty) {
+                empty.classList.toggle('d-none', shown !== 0);
+            }
+            if (reset) {
+                reset.hidden = query === '';
+            }
+        }
+
+        input.addEventListener('input', applyFilter);
+
+        if (reset) {
+            reset.addEventListener('click', function () {
+                input.value = '';
+                applyFilter();
+                input.focus();
+            });
+        }
+    })();
+</script>
 @endsection
